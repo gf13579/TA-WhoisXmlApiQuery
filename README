@@ -1,16 +1,24 @@
 # TA-WhoisXmlApiQuery
 
-**Original author:** Greg Ford
+**Original author:** Greg Ford  
+**Version:** 1.7.6
 
-**Version:** 1.7.5
+A UCC-generated Splunk add-on that provides the `whoisxmlapi` streaming search
+command for enriching events with Whois data from WhoisXML API.
 
-A custom command that adds Whois data from WhoisXMLAPI.
+## 1.7.6
 
-## Update history
+- Rebuilt the add-on with the Splunk Add-on UCC Generator.
+- Retained the `whoisxmlapi` search command and added optional account and
+  domain-field selection.
+- Replaced the custom setup page with UCC Account, Logging, and Proxy tabs.
+- Set Python compatibility to Python 3.9.
 
-### 1.7.5 - 22 Nov 2026
+## Previous releases
 
-- Quick fork to provide tactical ongoing support for Splunk 10.2
+### 1.7.5 — 22 Nov 2026
+
+- Quick fork to provide tactical ongoing support for Splunk 10.2.
 - Restored Python 3.9 compatibility using Splunk SDK for Python 2.1.1.
 - Includes the setup page fixes from 1.8.0.
 
@@ -48,32 +56,50 @@ A custom command that adds Whois data from WhoisXMLAPI.
 
 - First release.
 
+### Credential migration
+
+API keys saved through the previous custom setup page are not migrated into the
+UCC Account configuration. Re-enter the key in the new Account tab after
+upgrading. UCC uses Splunk's encrypted credential storage.
+
 ## Requirements
 
-Splunk Enterprise or Splunk Cloud Platform 10.2 or later, with Python 3.9 or
-3.13. The app includes Splunk SDK for Python 2.1.1 and its dependencies. Earlier
-Splunk releases do not support the `python.required` setting and are unsupported.
+Splunk Enterprise or Splunk Cloud Platform 10.2 or later with Python 3.9.
 
-## How it works
+## Configuration
 
-The app provides a custom command that takes the domain from one or more events
-and uses the WhoisXMLAPI API to populate Whois information for each domain.
+Create an account in the add-on's Configuration page and enter the WhoisXML API
+key. Configure a proxy in the Proxy tab if required. The Logging tab controls
+add-on logging.
 
-Before first use, configure the API key on the app's setup page. The setup page
-stores the key in Splunk's encrypted credential storage. After saving the key,
-it marks the app as configured and reloads the app. If setup fails, an error is
-displayed so you can retry.
+## Search command
 
-Set the extracted domain field to `domain`, then pass it to the
-`whoisxmlapi` command. For example:
+The command enriches events with Whois data for each distinct domain and caches
+repeated lookups for the duration of a search job. By default, it reads the
+`domain` field:
 
 ```spl
 | eval domain=source_dom
 | whoisxmlapi
 ```
 
-## Packaging
+Use `domain_field` to select another event field. If multiple API accounts are
+configured, specify the account by name:
 
-Run `./package.sh` from the repository root to create a `.tgz` package. The
-package excludes `.env`, `.venv`, `.DS_Store` files, and the top-level `tests/`
-folder. It includes the setup JavaScript and CSS from `appserver/static/`.
+```spl
+| whoisxmlapi domain_field=domain_name account=production
+```
+
+The command preserves input fields and adds `domainName`, `contactEmail`,
+`registrarName`, `organization`, `registrantName`, `techContactName`,
+`street1`, `postalCode`, and `createdDate`.
+
+The WhoisXML API requires the API key as a GET parameter. Requests use HTTPS;
+the key is stored encrypted by Splunk and is not written to add-on logs.
+
+## Build and package
+
+The UCC source configuration is in `globalConfig.json`, with custom search
+command logic in `package/bin/whoisxmlapi_logic.py`. Use `ucc-gen build
+--source package --ta-version 1.7.6`, then `ucc-gen package` on the generated
+output directory.

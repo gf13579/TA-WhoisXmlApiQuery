@@ -1,0 +1,128 @@
+{
+    "pages": {
+        "configuration": {
+            "tabs": [
+                {
+                    "name": "account",
+                    "table": {
+                        "actions": [
+                            "edit",
+                            "delete",
+                            "clone"
+                        ],
+                        "header": [
+                            {
+                                "label": "Name",
+                                "field": "name"
+                            }
+                        ]
+                    },
+                    "entity": [
+                        {
+                            "type": "text",
+                            "label": "Name",
+                            "validators": [
+                                {
+                                    "type": "regex",
+                                    "errorMsg": "Account Name must begin with a letter and consist exclusively of alphanumeric characters and underscores.",
+                                    "pattern": "^[a-zA-Z]\\w*$"
+                                },
+                                {
+                                    "type": "string",
+                                    "errorMsg": "Length of input name should be between 1 and 100",
+                                    "minLength": 1,
+                                    "maxLength": 100
+                                }
+                            ],
+                            "field": "name",
+                            "help": "A unique name for the account.",
+                            "required": true
+                        },
+                        {
+                            "type": "text",
+                            "label": "WhoisXML API key",
+                            "field": "api_key",
+                            "help": "API key for WhoisXML API.",
+                            "required": true,
+                            "encrypted": true,
+                            "validators": [
+                                {
+                                    "type": "string",
+                                    "errorMsg": "Length of API key should be between 1 and 50",
+                                    "minLength": 1,
+                                    "maxLength": 50
+                                }
+                            ]
+                        }
+                    ],
+                    "title": "Accounts"
+                },
+                {
+                    "type": "loggingTab"
+                },
+                {
+                    "type": "proxyTab"
+                }
+            ],
+            "title": "Configuration",
+            "description": "Configure WhoisXML API credentials, logging, and proxy settings."
+        }
+    },
+    "meta": {
+        "name": "TA-WhoisXmlApiQuery",
+        "restRoot": "TA-WhoisXmlApiQuery",
+        "version": "1.7.6",
+        "displayName": "TA-WhoisXmlApiQuery",
+        "schemaVersion": "0.0.10",
+        "supportedThemes": [
+            "light",
+            "dark"
+        ],
+        "supportedPythonVersion": [
+            "3.9"
+        ],
+        "os-dependentLibraries": [
+            {
+                "name": "grpcio",
+                "version": "1.80.1",
+                "platform": "manylinux_2_17_x86_64",
+                "python_version": "39",
+                "target": "3rdparty/linux_py39",
+                "os": "linux"
+            },
+            {
+                "name": "protobuf",
+                "version": "6.33.6",
+                "platform": "manylinux_2_17_x86_64",
+                "python_version": "39",
+                "target": "3rdparty/linux_py39",
+                "os": "linux"
+            }
+        ]
+    },
+    "customSearchCommand": [
+        {
+            "commandName": "whoisxmlapi",
+            "fileName": "whoisxmlapi_logic.py",
+            "commandType": "streaming",
+            "requiredSearchAssistant": true,
+            "description": "Enrich each event with WhoisXML API data for its domain.",
+            "syntax": "whoisxmlapi [domain_field=<field>] [account=<name>]",
+            "usage": "public",
+            "arguments": [
+                {
+                    "name": "domain_field",
+                    "required": false,
+                    "defaultValue": "domain",
+                    "validate": {
+                        "type": "Fieldname"
+                    }
+                },
+                {
+                    "name": "account",
+                    "required": false
+                }
+            ]
+        }
+    ]
+}
