@@ -2,11 +2,17 @@
 
 **Original author:** Greg Ford
 
-**Version:** 1.8.0 (20 Nov 2026)
+**Version:** 1.7.5
 
 A custom command that adds Whois data from WhoisXMLAPI.
 
 ## Update history
+
+### 1.7.5 - 22 Nov 2026
+
+- Quick fork to provide tactical ongoing support for Splunk 10.2
+- Restored Python 3.9 compatibility using Splunk SDK for Python 2.1.1.
+- Includes the setup page fixes from 1.8.0.
 
 ### 1.8.0 — 20 Nov 2026
 
@@ -44,9 +50,9 @@ A custom command that adds Whois data from WhoisXMLAPI.
 
 ## Requirements
 
-Splunk Enterprise or Splunk Cloud Platform 10.2 or later, with Python 3.13 or
-3.14. The app includes Splunk SDK for Python 3.0.1. Earlier Splunk releases do
-not support the `python.required` setting and are unsupported.
+Splunk Enterprise or Splunk Cloud Platform 10.2 or later, with Python 3.9 or
+3.13. The app includes Splunk SDK for Python 2.1.1 and its dependencies. Earlier
+Splunk releases do not support the `python.required` setting and are unsupported.
 
 ## How it works
 

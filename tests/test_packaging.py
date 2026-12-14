@@ -44,6 +44,7 @@ class PackagingTest(unittest.TestCase):
                 "default/nested/.venv/lib.py",
                 ".env.example",
                 ".venv_backup/keep",
+                "previous-release.tar.gz",
                 "default/app.conf",
                 "bin/command.py",
                 "tests/test_example.py",
@@ -67,6 +68,7 @@ class PackagingTest(unittest.TestCase):
         self.assertIn(PurePosixPath("example-app/bin/command.py"), paths)
         self.assertIn(PurePosixPath("example-app/.env.example"), paths)
         self.assertIn(PurePosixPath("example-app/.venv_backup/keep"), paths)
+        self.assertNotIn(PurePosixPath("example-app/previous-release.tar.gz"), paths)
         self.assertFalse(
             any(path.parts[:2] == ("example-app", "tests") for path in paths)
         )

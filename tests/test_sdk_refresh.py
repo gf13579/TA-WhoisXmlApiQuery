@@ -11,12 +11,19 @@ from unittest.mock import MagicMock, call, patch
 BIN = Path(__file__).resolve().parents[1] / "bin"
 sys.path.insert(0, str(BIN))
 
+import deprecation
+import packaging
 import splunklib.binding
 import whoisxmlapi
 import wxa
 
 
 class SdkRefreshTests(unittest.TestCase):
+    def test_sdk_dependencies_are_bundled(self):
+        self.assertEqual(importlib.metadata.version("splunk-sdk"), "2.1.1")
+        for module in (deprecation, packaging):
+            self.assertTrue(Path(module.__file__).resolve().is_relative_to(BIN.resolve()))
+
     def test_streaming_command_loads_credentials_and_caches_results(self):
         distribution = importlib.metadata.distribution("splunk-sdk")
         self.assertEqual(
@@ -115,8 +122,8 @@ class SdkRefreshTests(unittest.TestCase):
         source = (BIN / "whoisxmlapi.py").read_bytes()
         code = compile(source, str(BIN / "whoisxmlapi.py"), "exec")
 
-        with patch.object(sys, "version_info", (3, 9)):
-            with self.assertRaisesRegex(SystemExit, "requires Python 3.13 or newer"):
+        with patch.object(sys, "version_info", (3, 8)):
+            with self.assertRaisesRegex(SystemExit, "requires Python 3.9 or newer"):
                 exec(code, {"__name__": "unsupported_python"})
 
 

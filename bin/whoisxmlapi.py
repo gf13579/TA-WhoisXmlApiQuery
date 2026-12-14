@@ -2,8 +2,8 @@
 
 import sys
 
-if sys.version_info < (3, 13):
-    sys.exit("The whoisxmlapi command requires Python 3.13 or newer.")
+if sys.version_info < (3, 9):
+    sys.exit("The whoisxmlapi command requires Python 3.9 or newer.")
 
 from splunklib.searchcommands import Configuration
 from splunklib.searchcommands import dispatch
